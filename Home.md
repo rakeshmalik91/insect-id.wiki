@@ -3,9 +3,6 @@
 This open source project aims to train ML models and develop apps to identify insect species from images.
 
 
-***
-
-
 ## Android app APK
 
 Currently trained on 378k images of a total of 4767 Butterflies, Moths, Dragonflies, Damselflies & Cicada species.
@@ -17,9 +14,6 @@ Currently trained on 378k images of a total of 4767 Butterflies, Moths, Dragonfl
 ## Android app dependencies
 
 - [OpenCV 4.11.0](https://github.com/opencv/opencv/releases/tag/4.11.0) (location: insect-id-app/opencv)
-
-
-***
 
 
 ## List of species and classes trained on
@@ -54,9 +48,6 @@ Note: spp. classes suffixed with "-spp" or "-genera" or "-genera-spp"
 | indiabiodiversity.org   	| 12k         | 1444        | 1444        | 0                 | moth+butterfly | india    | Contains typo in class names, <br/>uses legacy class names
 | insecta.pro               | 25k         | 5068        | 5068        | 0                 | moth+butterfly | all      | Low res images (320x~250)
 | wikipedia.org				| 2k          | 1825        | 1825        | 0                 | moth+butterfly | india    | Low res images (220x~160)
-
-
-***
 
 
 ## Using mynnlib & the models
@@ -115,4 +106,25 @@ num_epochs = 5
 train(model_data, num_epochs, "path-to-output-model-checkpoint-ep###.pth", -0.01)
 ```
 
-***
+## Using mynnlibv2 (Supports incremental training)
+
+#### Import library:
+```
+import mynnlibv2
+from mynnlibv2 import *
+```
+
+#### Train a new model:
+```
+init_model(f"{dataset_dir}/data", f"{dataset_dir}/val", batch_size=32, image_size=224, lr=1e-4, validate=False)
+for epoch in range(15):
+    result = run_epoch(model_data, output_path=f"{dataset_dir}/checkpoint.inc.lepidoptera.ta", robustness_lambda=0.1)
+```
+
+#### Retrain existing model with a new model:
+```
+model_data = torch.load("path-to-model-checkpoint.pth", weights_only=False)
+model_data = init_iteration(model_data, f"{dataset_dir}/i01-train", f"{dataset_dir}/i01-val", lr=1e-4)
+for epoch in range(5):
+    result = run_epoch(model_data, output_path=f"{dataset_dir}/checkpoint.inc.lepidoptera.ta", robustness_lambda=0.1)
+```
