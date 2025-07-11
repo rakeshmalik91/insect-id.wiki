@@ -2,6 +2,10 @@
 
 This open source project aims to train ML models and develop apps to identify insect species from images.
 
+
+***
+
+
 ## Android app APK
 
 Currently trained on 378k images of a total of 4767 Butterflies, Moths, Dragonflies, Damselflies & Cicada species.
@@ -13,6 +17,10 @@ Currently trained on 378k images of a total of 4767 Butterflies, Moths, Dragonfl
 ## Android app dependencies
 
 - [OpenCV 4.11.0](https://github.com/opencv/opencv/releases/tag/4.11.0) (location: insect-id-app/opencv)
+
+
+***
+
 
 ## List of species and classes trained on
 
@@ -46,6 +54,9 @@ Note: spp. classes suffixed with "-spp" or "-genera" or "-genera-spp"
 | indiabiodiversity.org   	| 12k         | 1444        | 1444        | 0                 | moth+butterfly | india    | Contains typo in class names, <br/>uses legacy class names
 | insecta.pro               | 25k         | 5068        | 5068        | 0                 | moth+butterfly | all      | Low res images (320x~250)
 | wikipedia.org				| 2k          | 1825        | 1825        | 0                 | moth+butterfly | india    | Low res images (220x~160)
+
+
+***
 
 
 ## Using mynnlib & the models
@@ -103,3 +114,5 @@ model_data = prepare_for_retraining(model_data, "path-to-train-data-dir", "path-
 num_epochs = 5
 train(model_data, num_epochs, "path-to-output-model-checkpoint-ep###.pth", -0.01)
 ```
+
+***
