@@ -121,7 +121,7 @@ for epoch in range(15):
     result = run_epoch(model_data, output_path=f"{dataset_dir}/checkpoint.inc.lepidoptera.ta", robustness_lambda=0.1)
 ```
 
-#### Retrain existing model with a new model:
+#### Retrain existing model with a new data:
 ```
 model_data = torch.load("path-to-model-checkpoint.pth", weights_only=False)
 model_data = init_iteration(model_data, f"{dataset_dir}/i01-train", f"{dataset_dir}/i01-val", lr=1e-4)
