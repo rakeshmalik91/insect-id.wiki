@@ -1,4 +1,49 @@
 
+<img src="insect-id-app/logo.png" alt="InsectID-AI Logo" width="125"/>
+
+# Insect Species Identification
+
+This open source project aims to train ML models and develop apps to identify insect species from images.
+
+## Android app APK
+
+<!-- <img src="insect-id-app/android-feature-graphic.png" alt="Android Feature Graphic"/> -->
+
+Currently trained on 378k images of a total of 4767 Butterflies, Moths, Dragonflies, Damselflies & Cicada species.
+
+[Google Play Store](https://play.google.com/store/apps/details?id=com.rakeshmalik.insectid)
+
+[APK files archive](https://drive.google.com/drive/folders/1UNogisKp3rtcOnigcibAPiNsQB-gZJpD?usp=drive_link)
+
+## Android app screenshots
+
+<p align="center">
+	<img src="insect-id-app/screenshots/1.jpg" alt="Screenshot" width="120"/>
+	<img src="insect-id-app/screenshots/2.jpg" alt="Screenshot" width="120"/>
+	<img src="insect-id-app/screenshots/3.jpg" alt="Screenshot" width="120"/>
+	<img src="insect-id-app/screenshots/4.jpg" alt="Screenshot" width="120"/>
+	<img src="insect-id-app/screenshots/5.jpg" alt="Screenshot" width="120"/>
+	<img src="insect-id-app/screenshots/6.jpg" alt="Screenshot" width="120"/>
+</p>
+
+## Android app dependencies
+
+- [OpenCV 4.11.0](https://github.com/opencv/opencv/releases/tag/4.11.0) (location: insect-id-app/opencv)
+
+## List of species and classes trained on
+
+[All species](https://github.com/rakeshmalik91/insect-id/blob/main/species.json) (contains species that do not have any images available as well)
+
+- [Lepidoptera classes](https://github.com/rakeshmalik91/insect-id/blob/main/models/classes.lepidoptera.json)
+	- [Butterfly classes](https://github.com/rakeshmalik91/insect-id/blob/main/models/classes.butterfly.json)
+	- [Moth classes](https://github.com/rakeshmalik91/insect-id/blob/main/models/classes.moth.json)
+- [Odonata (Dragonfly/Damselfly) classes](https://github.com/rakeshmalik91/insect-id/blob/main/models/classes.odonata.json)
+- [Cicada classes](https://github.com/rakeshmalik91/insect-id/blob/main/models/classes.cicada.json)
+
+Note: early stage classes suffixed with "-early"
+
+Note: spp. classes suffixed with "-spp" or "-genera" or "-genera-spp"
+
 ## Model checkpoints
 
 [Model checkpoints](https://drive.google.com/drive/folders/1FtGjLJc_JNwLs0cey3euyzUxwpids10G?usp=drive_link)
@@ -17,8 +62,6 @@
 | indiabiodiversity.org   	| 12k         | 1444        | 1444        | 0                 | moth+butterfly | india    | Contains typo in class names, <br/>uses legacy class names
 | insecta.pro               | 25k         | 5068        | 5068        | 0                 | moth+butterfly | all      | Low res images (320x~250)
 | wikipedia.org				| 2k          | 1825        | 1825        | 0                 | moth+butterfly | india    | Low res images (220x~160)
-
-
 
 
 ## Using mynnlib & the models
